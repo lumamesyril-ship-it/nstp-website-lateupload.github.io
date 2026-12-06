@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Syril's E-Portfolio</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      html {
+        scroll-padding-top: 15px;
+      }
+
+      body {
+        font-family: Georgia, serif;
+        background: #fbe5e9;
+        color: #777b55;
+      }
+
+      .page {
+        width: min(100% - 32px, 850px);
+        margin: 25px auto;
+        background: #fffdf4;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+        overflow: hidden;
+      }
+
+      
+      header {
+        background: #d1d9b2;
+        padding: 65px 20px;
+        text-align: center;
+        position: relative;
+      }
+
+      header h1 {
+        font-size: clamp(36px, 7vw, 55px);
+        color: #d77f99;
+        text-shadow: 2px 2px white;
+      }
+
+      header p {
+        color: #75834f;
+        margin-top: 12px;
+      }
+
+      
+      nav {
+        background: #fff9ed;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 22px;
+        padding: 16px 12px;
+        border-bottom: 2px solid #f5e5e5;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: #858b55;
+        padding: 10px;
+        font-size: 14px;
+        font-weight: bold;
+        border-radius: 20px;
+      }
+
+      nav a:hover {
+        color: #b95f7d;
+        background: #fde6e9;
+      }
+
+      
+      section {
+        padding: 55px 35px;
+        text-align: center;
+        scroll-margin-top: 15px;
+      }
+
+      .section-title {
+        font-size: 30px;
+        color: #a1a66e;
+        margin-bottom: 12px;
+      }
+
+      .section-description {
+        color: #a58a8e;
+        font-size: 14px;
+        margin-bottom: 30px;
+      }
+
+      
+      .welcome {
+        background: #fde6e9;
+        padding: 65px 25px;
+      }
+
+      .welcome h2 {
+        color: #d77f99;
+        font-size: clamp(32px, 6vw, 43px);
+        margin-bottom: 15px;
+      }
+
+      .welcome p {
+        line-height: 1.8;
+        color: #80686e;
+        max-width: 550px;
+        margin: auto;
+      }
+
+      .welcome-button {
+        display: inline-block;
+        margin-top: 25px;
+        background: #aab67c;
+        color: white;
+        text-decoration: none;
+        padding: 12px 28px;
+        border-radius: 25px;
+      }
+
+      
+      .modules {
+        background: #fffdf4;
+      }
+
+      .module-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .module-card {
+        min-width: 0;
+        background: #fbe8e9;
+        border-radius: 18px;
+        padding: 25px 15px;
+        border: 1px solid #f3d8dc;
+        transition: 0.3s;
+      }
+
+      .module-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .module-card h3 {
+        color: #c67e90;
+        font-size: 19px;
+        margin-bottom: 15px;
+      }
+
+      .module-link {
+        display: inline-block;
+        background: #aab67c;
+        color: white;
+        text-decoration: none;
+        padding: 10px 22px;
+        border-radius: 20px;
+        font-size: 13px;
+      }
+
+      .module-link:hover,
+      .welcome-button:hover {
+        background: #89965d;
+      }
+
+      
+      .reflections {
+        background: #fffdf8;
+      }
+
+      .reflections .section-title {
+        color: #b96880;
+      }
+
+      .reflection-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        text-align: left;
+      }
+
+      .paragraph-card {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        background: #fbe8e9;
+        padding: 20px;
+        border-radius: 17px;
+        border: 1px solid #f3d8dc;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+        overflow-wrap: anywhere;
+      }
+
+      .paragraph-card h3 {
+        font-size: 16px;
+        color: #b96880;
+        line-height: 1.5;
+        margin-bottom: 10px;
+      }
+
+      .paragraph-card p {
+        color: #474545;
+        font-size: 14px;
+        line-height: 1.7;
+        text-align: justify;
+      }
+
+      
+      footer {
+        background: #aab67c;
+        padding: 20px;
+        text-align: center;
+        color: white;
+        font-size: 12px;
+      }
+
+      
+      @media (max-width: 600px) {
+        .page {
+          width: 100%;
+          margin: 0;
+        }
+
+        header {
+          padding: 55px 16px;
+        }
+
+        nav {
+          gap: 5px;
+          padding: 12px 5px;
+        }
+
+        nav a {
+          font-size: 12px;
+          padding: 10px 9px;
+        }
+
+        section {
+          padding: 38px 16px;
+        }
+
+        .welcome {
+          padding: 48px 20px;
+        }
+
+        .welcome p {
+          font-size: 14px;
+        }
+
+        .module-container,
+        .reflection-grid {
+          grid-template-columns: 1fr;
+          gap: 15px;
+        }
+
+        .module-card {
+          padding: 22px 14px;
+        }
+
+        .paragraph-card {
+          padding: 18px 16px;
+        }
+
+        .paragraph-card h3 {
+          font-size: 15px;
+        }
+
+        .paragraph-card p {
+          font-size: 14px;
+          line-height: 1.75;
+        }
+
+        .section-title {
+          font-size: 25px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      
+      <header>
+        <h1>My E-Portfolio</h1>
+      </header>
+
+      
+      <nav>
+        <a href="#home">HOME</a>
+        <a href="#modules">MODULES</a>
+        <a href="#reflections">REFLECTIONS</a>
+      </nav>
+
+      
+      <section class="welcome" id="home">
+        <h2>Welcome!</h2>
+
+        <p>
+          Hello! I'm Syril Lumame. 19 years existing. A first year IT student
+          from the Davao del Norte State College. I am the kind of student who
+          enjoys learning new skills, exploring technology, and want to develop
+          creative projects. This e-portfolio will show you 
+          my reflections from the previous modules of NSTP.
+        </p>
+
+        <a href="#modules" class="welcome-button"> Explore Now </a>
+      </section>
+
+      
+      <section class="modules" id="modules">
+        <h2 class="section-title">Learning Modules</h2>
+
+        <div class="module-container">
+          <div class="module-card">
+            <h3>Module 1</h3>
+            <a
+              href="https://drive.google.com/file/d/1zvD0wStzdHw4O9D9IBjKFNu7LqThXRoH/view?usp=sharing"
+              class="module-link"
+              target="_blank"
+              >Open Module</a
+            >
+          </div>
+
+          <div class="module-card">
+            <h3>Module 2 | Lesson 1</h3>
+            <a
+              href="https://drive.google.com/file/d/1zvD0wStzdHw4O9D9IBjKFNu7LqThXRoH/view?usp=sharing"
+              class="module-link"
+              target="_blank"
+              >Open Module</a
+            >
+          </div>
+
+          <div class="module-card">
+            <h3>Module 2 | Lesson 2</h3>
+            <a
+              href="https://drive.google.com/file/d/1Yv1Mn_KEM-G5zgdAAlVFpBVSPtdgPoUj/view?usp=sharing"
+              class="module-link"
+              target="_blank"
+              >Open Module</a
+            >
+          </div>
+
+          <div class="module-card">
+            <h3>Module 2 | Lesson 3</h3>
+            <a
+              href="https://drive.google.com/file/d/1VM4-DruGv25try_ZqBmRNU5JaRZ179IL/view?usp=sharing"
+              class="module-link"
+              target="_blank"
+              >Open Module</a
+            >
+          </div>
+
+          <div class="module-card">
+            <h3>Module 2 | Lesson 4</h3>
+            <a
+              href="https://drive.google.com/file/d/1wixXas0wKkCMYzcKM_9PmySboPgGe-Er/view?usp=sharing"
+              class="module-link"
+              target="_blank"
+              >Open Module</a
+            >
+          </div>
+
+          <div class="module-card">
+            <h3>Module 3 | Lesson 1</h3>
+            <a
+              href="https://drive.google.com/file/d/1SpPrGSHgsxHk0ZZMIyAu6Nf1ow161KzM/view?usp=sharing"
+              class="module-link"
+              target="_blank"
+              >Open Module</a
+            >
+          </div>
+
+          <div class="module-card">
+            <h3>Module 3 | Lesson 2</h3>
+            <a
+              href="https://drive.google.com/file/d/1DJnR5XL54g70e_U1BYXo6sFhC_en1I8L/view?usp=sharing"
+              class="module-link"
+              target="_blank"
+              >Open Module</a
+            >
+          </div>
+
+          <div class="module-card">
+            <h3>Module 4</h3>
+            <a
+              href="https://drive.google.com/file/d/1Jja9Md8q0CibDY4cVQmirWy3guuXYtEX/view?usp=sharing"
+              class="module-link"
+              target="_blank"
+              >Open Module</a
+            >
+          </div>
+
+          <div class="module-card">
+            <h3>Module 5</h3>
+            <a
+              href="https://drive.google.com/file/d/1hGQVl3lgg65pwdSgVMg6Z9xlhVL8p0jR/view?usp=sharing"
+              class="module-link"
+              target="_blank"
+              >Open Module</a
+            >
+          </div>
+
+          <div class="module-card">
+            <h3>Module 6</h3>
+            <a
+              href="https://drive.google.com/file/d/1ipSAd8Juy35wL9FlcdD14BvHMrBprUth/view?usp=sharing"
+              class="module-link"
+              target="_blank"
+              >Open Module</a
+            >
+          </div>
+
+          <div class="module-card">
+            <h3>Module 7</h3>
+            <a
+              href="https://docs.google.com/document/d/1zLsV6skjLE5H0NvY4TV4pfHpMFA7kUVN/edit?usp=sharing"
+              class="module-link"
+              target="_blank"
+              >Open Module</a
+            >
+          </div>
+
+          <div class="module-card">
+            <h3>Module 8</h3>
+            <a
+              href="https://docs.google.com/document/d/16dsyP-7lRn1ef-0_R53Xx_7XEX8315XT/edit?usp=sharing"
+              class="module-link"
+              target="_blank"
+              >Open Module</a
+            >
+          </div>
+
+          <div class="module-card">
+            <h3>Module 9</h3>
+            <a
+              href="https://docs.google.com/document/d/1znYAIMQHQmr6LkCQyym21tQt3oLa-Qa8/edit?usp=sharing"
+              class="module-link"
+              target="_blank"
+              >Open Module</a
+            >
+          </div>
+
+          <div class="module-card">
+            <h3>Module 10</h3>
+            <a
+              href="https://docs.google.com/document/d/1GIvdV0nvPP1MsI-TAptAnTFptHvLjwfo/edit?usp=sharing"
+              class="module-link"
+              target="_blank"
+              >Open Module</a
+            >
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="reflections" id="reflections">
+        <h2 class="section-title">Reflections</h2>
+
+        <div class="reflection-grid">
+          <div class="paragraph-card">
+            <h3>Module 1</h3>
+            <p>
+              This lesson taught me that NSTP is not just a school requirement
+              but a program that helps students become responsible citizens.
+              Through this module, I learned about the history of NSTP, its
+              different components which are CWTS, LTS, and ROTC, and how it
+              encourages service, leadership, and patriotism. I realized that
+              even as a student, I can contribute to nation-building by helping
+              my community and participating in worthwhile activities. It
+              inspired me to become more responsible, helpful, and active in
+              serving others.
+            </p>
+          </div>
+
+          <div class="paragraph-card">
+            <h3>Module 2 | Bill of Rights</h3>
+            <p>
+              This lesson helped me understand the rights and freedoms protected
+              by the Constitution, such as freedom of speech, religion, and the
+              right to equal protection under the law. I learned that these
+              rights are important because they protect every person's dignity
+              and freedom. And rights come with responsibilities. This lesson
+              encourage me to become more informed and responsible member of
+              society.
+            </p>
+          </div>
+
+          <div class="paragraph-card">
+            <h3>Module 2 | Good Citizenship</h3>
+            <p>
+              This lesson taught me the importance of Filipino vcore values,
+              which are the Maka-Diyos, Maka-Tao, Maka-kalikasan, and
+              Maka-Bayan. These values guide us in making good decision and
+              helping us become better citizens. By living these values
+              everyday, I can contribute to a more peaceful and better
+              community.
+            </p>
+          </div>
+
+          <div class="paragraph-card">
+            <h3>Module 2 | Leadership and the Youth</h3>
+            <p>
+              These lesson taught me that leadership is nojt about power or a
+              high position. A true leader serves others, act with integrity,
+              and inspire people to work together for a common goal. Young
+              people can become leaders by helping their communiies and making
+              responsible decisions. This lesson inspired me to develop my
+              confidence, responsibilit, and willingness to serve my community.
+            </p>
+          </div>
+
+          <div class="paragraph-card">
+            <h3>Module 2 | Voter's Education</h3>
+            <p>
+              This lesson taught me the importance of choosing leaders based on
+              their qualifications, integrity, and the commitment to public
+              service raher than popularity or personal benefits. Every vote can
+              affect the future of our country so voting is both a right and a
+              respnsibility.
+            </p>
+          </div>
+
+          <div class="paragraph-card">
+            <h3>Module 3 | The Nature of Drugs and Drug Abuse</h3>
+            <p>
+              It is widely known that drug abuse brings harmful effects on a
+              person's health, family, studies, and future. Drug abuse always
+              begins with curiosity, peer pressure, or personal problems, but it
+              can lead to serious consequences. This lesson reminds to value my
+              health, inspire others to be optimistic in life, and ask help from
+              trusted people whenever facing problems.
+            </p>
+          </div>
+
+          <div class="paragraph-card">
+            <h3>Module 3 | RA No. 9165</h3>
+            <p>
+              Illegal drugs can harm not only individuals but also families and
+              communities. I learned that Republic Act No. 9165 helps prevent
+              drug abuse, punish illegal drug activities, and support
+              rehabilitation of people who are suffering from drug dependence.
+            </p>
+          </div>
+
+          <div class="paragraph-card">
+            <h3>Module 4 | Disaster Awareness and Preparedness Management</h3>
+            <p>
+              Disaster preparedness can save lives, reduce damage, and help
+              communities recover quickly during emergencies. Students like me
+              has a responsiblity in disaster preparedness. By learning safety
+              measures, participating in drills, and helping spread awareness.
+            </p>
+          </div>
+
+          <div class="paragraph-card">
+            <h3>Module 5 | Environmental Awareness and Protection</h3>
+            <p>
+              Protecting the environment is everyone's responsibility. After
+              studying this module, it inspired me to practice reducing waste,
+              recycling, conserving resources, and encouraging others to care
+              for the environment for future generations.
+            </p>
+          </div>
+
+          <div class="paragraph-card">
+            <h3>Module 6 | National Security</h3>
+            <p>
+              This module taught me that national security is not only abput
+              protecting the country form external threats, but also about
+              ensurint he safety, welfare, and well-being of every Filipinos.
+            </p>
+          </div>
+
+          <div class="paragraph-card">
+            <h3>Module 7 | Volunteerism</h3>
+            <p>
+              Volunteerism is an act of helping others without epecting anything
+              in return. It promotes bayanihan, social responsibility, and
+              active citizenship while helping communities solve different
+              problems. Through this module, I realized that volunteering is a
+              worthwhile and a meaningful way to serve others and make a
+              positive impact.
+            </p>
+          </div>
+
+          <div class="paragraph-card">
+            <h3>Module 8 | Peace Education</h3>
+            <p>
+              True peace exist when people respect human rights, practice
+              equality, and work together to create a just and harmonious
+              society. This module taught me that peace is more than the absence
+              of conflict.
+            </p>
+          </div>
+
+          <div class="paragraph-card">
+            <h3>Module 9 | Gender and Development</h3>
+            <p>
+              Everyone deserves equal opportunities, fair treatment, and respect
+              in society. This module taught me that gender and equality is
+              importnant especially to the rights of all people regardless if
+              their gender.
+            </p>
+          </div>
+
+          <div class="paragraph-card">
+            <h3>Module 10 | Community-Based Engagement</h3>
+            <p>
+              Community engagement is not just about helping others but also
+              about listening, understanding their needs, and working with them
+              to create solutions. This module inspired me to be more active in
+              helping my community and support programs that will improve
+              people's lives.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    
+      <footer>
+        <p>NSTP | 2026</p>
+      </footer>
+    </div>
+  </body>
+</html>
